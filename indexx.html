@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage School - Quality Education</title>
+    
+    <style>
+        /* ===== GENERAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ===== HEADER STYLES ===== */
+        header {
+            background-color: #003d99;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #66d9ff;
+        }
+
+        /* Mobile Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            background: linear-gradient(135deg, #003d99 0%, #0066cc 100%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .welcome-banner {
+            text-align: center;
+        }
+
+        .welcome-banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .welcome-banner p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .welcome-btn {
+            background-color: #ffb347;
+            color: #003d99;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .welcome-btn:hover {
+            background-color: #ff9800;
+            transform: scale(1.05);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background-color: #f4f4f4;
+        }
+
+        #about h2,
+        #courses h2,
+        #contact h2 {
+            color: #003d99;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .about-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        /* ===== COURSES SECTION ===== */
+        #courses {
+            background-color: white;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .course-card {
+            background-color: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-card:hover {
+            border-color: #003d99;
+            box-shadow: 0 5px 15px rgba(0, 61, 153, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .course-card h3 {
+            color: #003d99;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background-color: #f4f4f4;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #003d99;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #003d99;
+            box-shadow: 0 0 5px rgba(0, 61, 153, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background-color: #003d99;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #0052cc;
+            transform: scale(1.02);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #003d99;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE STYLES FOR MOBILE ===== */
+        @media (max-width: 768px) {
+            /* Adjust header layout for mobile */
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            /* Show mobile menu toggle */
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Hide navigation by default on mobile */
+            nav {
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+                width: 100%;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            /* Adjust welcome banner text for mobile */
+            .welcome-banner h1 {
+                font-size: 32px;
+            }
+
+            .welcome-banner p {
+                font-size: 16px;
+            }
+
+            /* Adjust section headings for mobile */
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 28px;
+            }
+
+            /* Adjust about content padding */
+            .about-content {
+                padding: 20px;
+            }
+
+            /* Make courses grid single column on mobile */
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Adjust contact form */
+            .contact-container {
+                padding: 20px;
+            }
+
+            /* Adjust section padding for mobile */
+            section {
+                padding: 40px 20px;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-banner h1 {
+                font-size: 24px;
+            }
+
+            .welcome-banner p {
+                font-size: 14px;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 24px;
+            }
+
+            .course-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER WITH NAVIGATION ===== -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🏫 Heritage School</div>
+            <!-- Toggle button for mobile menu -->
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <!-- Navigation Menu -->
+            <nav id="navbar">
+                <ul>
+                    <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('about')">About</a></li>
+                    <li><a href="#" onclick="navigateTo('courses')">Courses</a></li>
+                    <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="active">
+        <div class="welcome-banner">
+            <h1>Welcome to Heritage School</h1>
+            <p>Quality Education for a Bright Future</p>
+            <button class="welcome-btn" onclick="showWelcomeMessage()">Click to Welcome</button>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+        <h2>About Our School</h2>
+        <div class="about-content">
+            <p>
+                <strong>Heritage School</strong> is a premier educational institution dedicated to providing quality education 
+                to students from all backgrounds. With over 25 years of experience, we have successfully nurtured thousands of 
+                students to become responsible and skilled citizens.
+            </p>
+            <p>
+                Our school is equipped with modern facilities including well-equipped classrooms, a state-of-the-art laboratory, 
+                a comprehensive library, and sports facilities. Our experienced and dedicated faculty members are committed to 
+                providing personalized attention to each student.
+            </p>
+            <p>
+                We believe in holistic development of students, focusing not only on academics but also on character building, 
+                sports, arts, and overall personality development. Join us on this journey of learning and growth!
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section id="courses">
+        <h2>Our Courses</h2>
+        <div class="courses-grid">
+            <!-- Course Card 1 -->
+            <div class="course-card">
+                <h3>📚 Mathematics</h3>
+                <p>
+                    Learn fundamental and advanced mathematical concepts including algebra, geometry, calculus, and statistics. 
+                    Develop problem-solving skills that are essential for science and engineering.
+                </p>
+            </div>
+            <!-- Course Card 2 -->
+            <div class="course-card">
+                <h3>🔬 Science</h3>
+                <p>
+                    Explore the wonders of physics, chemistry, and biology. Conduct experiments in our modern laboratory and 
+                    understand the scientific principles that govern our world.
+                </p>
+            </div>
+            <!-- Course Card 3 -->
+            <div class="course-card">
+                <h3>📖 English</h3>
+                <p>
+                    Master the English language through literature, grammar, and composition. Develop communication skills and 
+                    critical thinking through reading and writing exercises.
+                </p>
+            </div>
+            <!-- Course Card 4 -->
+            <div class="course-card">
+                <h3>🖥️ Information Technology</h3>
+                <p>
+                    Learn programming, web development, and computer fundamentals. Gain practical skills in modern technologies 
+                    that will prepare you for the digital age.
+                </p>
+            </div>
+            <!-- Course Card 5 -->
+            <div class="course-card">
+                <h3>🌍 History & Social Studies</h3>
+                <p>
+                    Understand the history of civilizations and develop awareness of social and cultural issues. Learn about 
+                    geography, politics, and economics in the modern world.
+                </p>
+            </div>
+            <!-- Course Card 6 -->
+            <div class="course-card">
+                <h3>🎨 Arts & Sports</h3>
+                <p>
+                    Express your creativity through visual arts, music, and performing arts. Develop physical fitness and teamwork 
+                    through various sports activities and outdoor training.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <form id="contactForm" onsubmit="submitForm(event)">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name">
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Enter your message here..."></textarea>
+                    <div class="error-message" id="messageError"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2026 Heritage School. All rights reserved. | Designed for Educational Excellence</p>
+    </footer>
+
+    <script>
+        // ===== NAVIGATION FUNCTIONALITY =====
+        // Function to navigate between sections
+        function navigateTo(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Close mobile menu after navigation
+            const navbar = document.getElementById('navbar');
+            navbar.classList.remove('active');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== MOBILE MENU TOGGLE =====
+        // Get the mobile menu toggle button
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+
+        // Add click event to toggle mobile menu
+        menuToggle.addEventListener('click', function() {
+            navbar.classList.toggle('active');
+        });
+
+        // ===== WELCOME MESSAGE BUTTON =====
+        // Function to show welcome message when button is clicked
+        function showWelcomeMessage() {
+            alert('Welcome to Heritage School! 🎓\n\nWe are delighted to have you here. Explore our website to learn more about our courses and facilities.');
+        }
+
+        // ===== FORM VALIDATION AND SUBMISSION =====
+        // Function to validate email format
+        function isValidEmail(email) {
+            // Regular expression to check if email is valid
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        // Function to submit the contact form
+        function submitForm(event) {
+            // Prevent the form from actually submitting (no page refresh)
+            event.preventDefault();
+
+            // Get form input values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Clear previous error messages
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('messageError').style.display = 'none';
+
+            // Flag to check if form is valid
+            let isValid = true;
+
+            // Validate name field
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Please enter your name.';
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate email field
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Please enter your email address.';
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate message field
+            if (message === '') {
+                document.getElementById('messageError').textContent = 'Please enter your message.';
+                document.getElementById('messageError').style.display = 'block';
+                isValid = false;
+            }
+
+            // If all fields are valid, show success message
+            if (isValid) {
+                alert(`Thank you, ${name}!\n\nYour message has been sent successfully. We will get back to you soon at ${email}.`);
+                
+                // Clear the form fields after successful submission
+                document.getElementById('contactForm').reset();
+            }
+        }
+    </script>
+</body>
+</html>
